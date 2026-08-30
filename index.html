@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="Backroad â€” Resilient, low-bandwidth, offline-first community lifeline for rural residents.">
+  <title>Backroad â€” Rural Community Hub</title>
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Connectivity Banner -->
+  <aside class="connectivity-banner" id="connectivity-banner" role="region" aria-label="Network & Cache Status">
+    <div class="banner-content">
+      <div style="display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;">
+        <div id="status-badge" class="status-badge" role="status" aria-live="polite">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>
+          </svg>
+          <span id="status-text">ONLINE</span>
+        </div>
+
+        <span id="queue-indicator" class="bandwidth-tag" style="display: none;">0 QUEUED</span>
+      </div>
+
+      <div style="font-size: .825rem; color: var(--text-secondary); display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+        <span><strong>Cache:</strong> Active (<time id="last-sync-time">Just now</time>)</span>
+        <button id="manual-sync-btn" class="btn-sync" type="button" aria-label="Sync offline reports">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          Sync Now
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header with Sticky Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: .75rem;">
+        <div>
+          <div class="brand-title">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M4 19L10 5M14 5L20 19M12 9v6"/>
+            </svg>
+            BACKROAD
+          </div>
+          <p class="brand-tagline">Rural Resilient Network &bull; MT Highline District 4</p>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;">
+          <div class="bandwidth-tag low">Zero External Assets &bull; Continuous Resilient View</div>
+        </div>
+      </div>
+
+      <div class="road-stripe" aria-hidden="true"></div>
+
+      <!-- Navigation Row: Jump Links on Left + Profile & Location Right Next to It -->
+      <div class="nav-row">
+        <nav class="nav-tabs" aria-label="Sections">
+          <button id="tab-care" class="tab-btn active-section" type="button" data-target="panel-care">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+            1. Find Care
+          </button>
+          <button id="tab-roads" class="tab-btn" type="button" data-target="panel-roads">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/></svg>
+            2. Roads &amp; Hazards
+          </button>
+          <button id="tab-rides" class="tab-btn" type="button" data-target="panel-rides">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            3. Ride Board
+          </button>
+          <button id="tab-telehealth" class="tab-btn" type="button" data-target="panel-telehealth">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+            4. Telehealth
+          </button>
+          <button id="tab-sms" class="tab-btn" type="button" data-target="panel-sms">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            5. SMS &amp; Voice
+          </button>
+        </nav>
+
+        <!-- Profile & Location right next to each other in Navigation -->
+        <div class="nav-user-group">
+          <!-- Profile Button -->
+          <button id="nav-profile-btn" class="profile-pill" type="button" aria-haspopup="dialog" aria-expanded="false" title="Resident Profile &amp; Login">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span id="nav-profile-label">Resident Profile</span>
+          </button>
+
+          <!-- Location Badge Right Next to Profile -->
+          <button id="nav-location-btn" class="location-pill" type="button" title="Resident Location: Tap to detect GPS or choose community">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.5" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span id="nav-location-label">ðŸ“ Chester, MT (District 4)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Content: All sections scrollable by default -->
+  <main id="main-content">
+
+    <!-- ====================================================================
+         SECTION 1: FIND CARE
+         ==================================================================== -->
+    <section id="panel-care" class="section-panel" aria-labelledby="heading-care">
+      <!-- Section Visual Illustration -->
+      <div class="section-illustration" aria-hidden="true">
+        <svg viewBox="0 0 800 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="120" fill="#0f172a"/>
+          <!-- Mountains -->
+          <polygon points="0,120 120,40 240,120" fill="#1e293b"/>
+          <polygon points="180,120 310,25 450,120" fill="#24334d"/>
+          <polygon points="390,120 540,35 690,120" fill="#1e293b"/>
+          <polygon points="610,120 720,50 800,120" fill="#24334d"/>
+          <!-- Snowcaps -->
+          <polygon points="310,25 285,50 335,50" fill="#cbd5e1" opacity="0.6"/>
+          <polygon points="540,35 515,60 565,60" fill="#cbd5e1" opacity="0.6"/>
+          <!-- Rural Hospital Clinic Silhouette -->
+          <rect x="520" y="55" width="160" height="65" fill="#111827" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="580" y="38" width="40" height="20" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+          <!-- Medical Cross -->
+          <rect x="595" y="42" width="10" height="12" fill="#fbbf24"/>
+          <rect x="590" y="46" width="20" height="4" fill="#fbbf24"/>
+          <!-- Ambulance silhouette -->
+          <path d="M410 95 h45 l12 12 h8 v13 h-65 z" fill="#1e293b" stroke="#facc15" stroke-width="1.5"/>
+          <circle cx="425" cy="120" r="5" fill="#facc15"/>
+          <circle cx="465" cy="120" r="5" fill="#facc15"/>
+          <line x1="0" y1="118" x2="800" y2="118" stroke="#facc15" stroke-width="3" stroke-dasharray="25 15"/>
+        </svg>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h2 id="heading-care">1. Essential Rural Healthcare Facilities</h2>
+        <p style="color: var(--text-secondary); font-size: .95rem;">Prioritized by travel urgency (estimated drive time &amp; highway distance).</p>
+      </div>
+
+      <!-- Filter Bar with clean text -->
+      <div class="filter-bar" role="group" aria-label="Filter healthcare facilities by service type">
+        <button class="filter-chip active" data-filter="all" type="button" aria-pressed="true">
+          All Facilities
+        </button>
+        <button class="filter-chip" data-filter="emergency" type="button" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="3" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Emergency
+        </button>
+        <button class="filter-chip" data-filter="dialysis" type="button" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2.5" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          Dialysis
+        </button>
+        <button class="filter-chip" data-filter="primary" type="button" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          Primary Care
+        </button>
+        <button class="filter-chip" data-filter="pharmacy" type="button" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          Pharmacy
+        </button>
+      </div>
+
+      <div class="card-grid" id="care-list-container"></div>
+    </section>
+
+    <!-- Road stripe divider between sections -->
+    <div class="road-stripe-double" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         SECTION 2: ROAD & WEATHER CONDITIONS
+         ==================================================================== -->
+    <section id="panel-roads" class="section-panel" aria-labelledby="heading-roads">
+      <!-- Section Visual Illustration -->
+      <div class="section-illustration" aria-hidden="true">
+        <svg viewBox="0 0 800 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="120" fill="#0f172a"/>
+          <path d="M0,120 Q300,90 450,60 T800,20" stroke="#334155" stroke-width="60" fill="none"/>
+          <path d="M0,120 Q300,90 450,60 T800,20" stroke="#facc15" stroke-width="3" stroke-dasharray="20 15" fill="none"/>
+          <polygon points="340,30 315,75 365,75" fill="#facc15" stroke="#000" stroke-width="2"/>
+          <line x1="340" y1="45" x2="340" y2="60" stroke="#000" stroke-width="3"/>
+          <circle cx="340" cy="68" r="2" fill="#000"/>
+          <polygon points="120,50 105,85 135,85" fill="#065f46"/>
+          <polygon points="120,35 110,60 130,60" fill="#047857"/>
+          <polygon points="160,60 148,90 172,90" fill="#065f46"/>
+          <polygon points="680,40 665,80 695,80" fill="#065f46"/>
+        </svg>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h2 id="heading-roads">2. Road &amp; Weather Hazard Reports</h2>
+        <p style="color: var(--text-secondary); font-size: .95rem;">Live community feed for Highway 2, county gravel, and culverts.</p>
+      </div>
+
+      <div class="form-card card-3d">
+        <h3 style="margin-bottom: .25rem;">Report a Road Hazard</h3>
+        <p style="font-size: .85rem; color: var(--text-muted); margin-bottom: 1.25rem;">Works 100% offline. Stored locally and synced automatically once signal returns.</p>
+        <form id="hazard-form" novalidate>
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label for="hazard-route">Route / Mile Marker *</label>
+              <input type="text" id="hazard-route" class="form-control" placeholder="e.g. County Rd 14, 3 mi North of Joplin" required>
+            </div>
+            <div class="form-group">
+              <label for="hazard-type">Hazard Type *</label>
+              <select id="hazard-type" class="form-control" required>
+                <option value="">-- Select Hazard --</option>
+                <option value="washout">Washout / Flash Flooding</option>
+                <option value="tree">Downed Tree / Power Line</option>
+                <option value="ice">Black Ice / Heavy Drifting Snow</option>
+                <option value="pothole">Deep Frost Heave / Pothole</option>
+                <option value="closure">Total Road Closure</option>
+                <option value="fire">Grass Fire / Dense Smoke</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-2" style="margin-top: 1rem;">
+            <div class="form-group">
+              <label for="hazard-time">Time Observed *</label>
+              <input type="datetime-local" id="hazard-time" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="hazard-reporter">Reporter Name &amp; Location</label>
+              <input type="text" id="hazard-reporter" class="form-control" placeholder="e.g. Hank M. (Chester, MT)">
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="hazard-note">Condition Notes / Detour Advice</label>
+            <textarea id="hazard-note" class="form-control" rows="2" placeholder="e.g. Box culvert overflowing, 4WD only. Detour via East Road."></textarea>
+          </div>
+
+          <div style="margin-top: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <span class="bandwidth-tag low">~0.4 KB Payload</span>
+            <button type="submit" class="btn-submit">Post Hazard Report</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="hazards-feed-container"></div>
+    </section>
+
+    <!-- Road stripe divider between sections -->
+    <div class="road-stripe-double" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         SECTION 3: RIDE BOARD
+         ==================================================================== -->
+    <section id="panel-rides" class="section-panel" aria-labelledby="heading-rides">
+      <!-- Section Visual Illustration -->
+      <div class="section-illustration" aria-hidden="true">
+        <svg viewBox="0 0 800 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="120" fill="#0f172a"/>
+          <line x1="0" y1="90" x2="800" y2="90" stroke="#334155" stroke-width="2"/>
+          <line x1="0" y1="105" x2="800" y2="105" stroke="#facc15" stroke-width="2" stroke-dasharray="30 20"/>
+          <rect x="320" y="60" width="130" height="35" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="420" y="68" width="25" height="15" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="375" y="68" width="30" height="15" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <rect x="335" y="68" width="30" height="15" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+          <circle cx="350" cy="98" r="8" fill="#000" stroke="#cbd5e1" stroke-width="2"/>
+          <circle cx="425" cy="98" r="8" fill="#000" stroke="#cbd5e1" stroke-width="2"/>
+          <polygon points="520,70 545,80 520,90" fill="#4ade80"/>
+        </svg>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h2 id="heading-rides">3. Rural Transit &amp; Medical Ride Board</h2>
+        <p style="color: var(--text-secondary); font-size: .95rem;">Connecting residents traveling 40+ miles to regional centers.</p>
+      </div>
+
+      <div class="ride-subnav" role="tablist">
+        <button class="ride-subnav-btn active" id="btn-rides-needed" type="button" role="tab" aria-selected="true">Rides Needed</button>
+        <button class="ride-subnav-btn" id="btn-rides-offered" type="button" role="tab" aria-selected="false">Rides Offered</button>
+        <button class="ride-subnav-btn" id="btn-rides-post" type="button" role="tab" aria-selected="false">+ Post Ride</button>
+      </div>
+
+      <div id="ride-form-card" class="form-card card-3d" style="display: none;">
+        <h3 style="margin-bottom: .25rem;">Post a Ride Listing</h3>
+        <p style="font-size: .85rem; color: var(--text-muted); margin-bottom: 1rem;">Queues locally when offline and syncs with community board.</p>
+        <form id="ride-form">
+          <div class="form-grid form-grid-2">
+            <div class="form-group">
+              <label for="ride-type">Listing Type *</label>
+              <select id="ride-type" class="form-control" required>
+                <option value="needed">I Need a Ride (Passenger)</option>
+                <option value="offered">I am Driving (Have Seats)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ride-destination">Destination / Medical Purpose *</label>
+              <input type="text" id="ride-destination" class="form-control" placeholder="e.g. Havre Regional Dialysis" required>
+            </div>
+          </div>
+          <div class="form-grid form-grid-2" style="margin-top: 1rem;">
+            <div class="form-group">
+              <label for="ride-origin">Departure Location *</label>
+              <input type="text" id="ride-origin" class="form-control" placeholder="e.g. Chester Town Hall" required>
+            </div>
+            <div class="form-group">
+              <label for="ride-date">Travel Date *</label>
+              <input type="date" id="ride-date" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-grid form-grid-2" style="margin-top: 1rem;">
+            <div class="form-group">
+              <label for="ride-contact">Contact Phone or Radio *</label>
+              <input type="text" id="ride-contact" class="form-control" placeholder="e.g. (406) 555-0142" required>
+            </div>
+            <div class="form-group">
+              <label for="ride-seats">Available Seats / Passengers</label>
+              <input type="number" id="ride-seats" class="form-control" value="1" min="1" max="6">
+            </div>
+          </div>
+          <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+            <button type="submit" class="btn-submit">Submit Ride Listing</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="rides-list-container"></div>
+    </section>
+
+    <!-- Road stripe divider between sections -->
+    <div class="road-stripe-double" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         SECTION 4: TELEHEALTH
+         ==================================================================== -->
+    <section id="panel-telehealth" class="section-panel" aria-labelledby="heading-telehealth">
+      <!-- Section Visual Illustration -->
+      <div class="section-illustration" aria-hidden="true">
+        <svg viewBox="0 0 800 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="120" fill="#0f172a"/>
+          <path d="M120,95 Q140,55 180,60" stroke="#38bdf8" stroke-width="4" fill="none"/>
+          <line x1="120" y1="95" x2="160" y2="75" stroke="#facc15" stroke-width="3"/>
+          <circle cx="160" cy="75" r="4" fill="#facc15"/>
+          <path d="M190,55 A20,20 0 0,1 210,75" stroke="#38bdf8" stroke-width="2" fill="none"/>
+          <path d="M200,45 A35,35 0 0,1 230,80" stroke="#38bdf8" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+          <circle cx="620" cy="50" r="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M590,105 Q620,80 650,105" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M605,45 Q620,30 635,45" stroke="#facc15" stroke-width="3" fill="none"/>
+          <circle cx="605" cy="52" r="4" fill="#facc15"/>
+          <line x1="605" y1="54" x2="615" y2="60" stroke="#facc15" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h2 id="heading-telehealth">4. Low-Bandwidth Telehealth Entrypoint</h2>
+        <p style="color: var(--text-secondary); font-size: .95rem;">Transparent data-usage controls before initiating consultations.</p>
+      </div>
+
+      <div style="max-width: 800px; margin: 0 auto;">
+        <div class="form-card card-3d">
+          <h3>Select Consultation Bandwidth Mode</h3>
+          <div class="mode-options" role="radiogroup" aria-label="Telehealth Connection Mode">
+            <div class="mode-option-card selected" id="mode-card-audio" role="radio" aria-checked="true" tabindex="0">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>Low-Bandwidth Audio</strong>
+                <span class="bandwidth-tag low">Optimized</span>
+              </div>
+              <p style="font-size: .85rem; color: var(--text-secondary); margin-top: .4rem;">Resilient voice call over 2G/3G and rural satellite latencies.</p>
+              <div style="margin-top: .5rem; font-size: .785rem; font-weight: 800; color: #6ee7b7;">~1 MB / min (Recommended for cellular/2G)</div>
+            </div>
+
+            <div class="mode-option-card" id="mode-card-video" role="radio" aria-checked="false" tabindex="0">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong>Video Consultation</strong>
+                <span class="bandwidth-tag high">High Data</span>
+              </div>
+              <p style="font-size: .85rem; color: var(--text-secondary); margin-top: .4rem;">High-definition video. Requires steady broadband connection.</p>
+              <div style="margin-top: .5rem; font-size: .785rem; font-weight: 800; color: #fca5a5;">~15 MB / min (Requires steady connection)</div>
+            </div>
+          </div>
+
+          <div id="video-warning-box" class="network-warning-box" role="alert">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink: 0;" aria-hidden="true">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4M12 17h.01"/>
+            </svg>
+            <div>
+              <strong>Degraded Network / Metered Warning:</strong>
+              <p style="margin-top: .25rem;">Video consumes ~900 MB for a 60-minute call. On metered cellular plans or low signal, calls will drop. We recommend Audio Mode.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div id="selected-mode-summary" style="font-size: .85rem; color: var(--text-muted);">Current: <strong>Audio Mode (~1 MB/min)</strong></div>
+            <button id="btn-launch-telehealth" type="button" class="btn-submit">Launch Consultation</button>
+          </div>
+        </div>
+
+        <h3 style="margin: 2rem 0 .75rem;">Verified Rural Triage Providers</h3>
+        <div class="card-grid">
+          <div class="card-3d">
+            <div class="care-facility-name">Highline Community Telehealth Nurse</div>
+            <p style="font-size: .85rem; color: var(--text-secondary);">24/7 triage nurse for acute assessment before traveling.</p>
+            <div class="bandwidth-tag low" style="margin-top: .5rem;">Zero-Data Toll Free</div>
+            <a href="tel:18005550199" class="btn-call">Call 1-800-555-0199</a>
+          </div>
+          <div class="card-3d">
+            <div class="care-facility-name">Liberty Mental Health Lifeline</div>
+            <p style="font-size: .85rem; color: var(--text-secondary);">Confidential counseling &amp; crisis support. Free dial-in.</p>
+            <div class="bandwidth-tag low" style="margin-top: .5rem;">24/7 Crisis Lifeline</div>
+            <a href="tel:988" class="btn-call">Dial 988</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Road stripe divider between sections -->
+    <div class="road-stripe-double" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         SECTION 5: SMS & VOICE FALLBACK
+         ==================================================================== -->
+    <section id="panel-sms" class="section-panel" aria-labelledby="heading-sms">
+      <!-- Section Visual Illustration -->
+      <div class="section-illustration" aria-hidden="true">
+        <svg viewBox="0 0 800 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="120" fill="#0f172a"/>
+          <line x1="200" y1="120" x2="230" y2="25" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="260" y1="120" x2="230" y2="25" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="210" y1="90" x2="250" y2="90" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="218" y1="60" x2="242" y2="60" stroke="#94a3b8" stroke-width="1.5"/>
+          <circle cx="230" cy="22" r="3" fill="#ef4444"/>
+          <circle cx="230" cy="22" r="15" stroke="#ef4444" stroke-width="1.5" fill="none" opacity="0.8"/>
+          <circle cx="230" cy="22" r="30" stroke="#ef4444" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <rect x="560" y="40" width="40" height="70" rx="4" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+          <rect x="566" y="46" width="28" height="30" fill="#0f172a"/>
+          <line x1="570" y1="54" x2="590" y2="54" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="570" y1="62" x2="585" y2="62" stroke="#38bdf8" stroke-width="2"/>
+          <circle cx="572" cy="85" r="2" fill="#94a3b8"/>
+          <circle cx="580" cy="85" r="2" fill="#94a3b8"/>
+          <circle cx="588" cy="85" r="2" fill="#94a3b8"/>
+        </svg>
+      </div>
+
+      <div style="margin-bottom: 1.25rem;">
+        <h2 id="heading-sms">5. No Data? SMS &amp; Toll-Free Voice Fallback</h2>
+        <p style="color: var(--text-secondary); font-size: .95rem;">When cellular data plans expire or towers drop to 2G, text commands always work.</p>
+      </div>
+
+      <div class="form-card card-3d">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h3 style="color: var(--accent-gold);">Automated SMS Gateway</h3>
+            <p style="color: var(--text-secondary); font-size: .9rem;">Text commands to the district number below.</p>
+          </div>
+          <div style="background: #000; padding: .6rem 1.2rem; border-radius: var(--radius-md); border: 2px solid var(--border-yellow);">
+            <span style="font-size: .75rem; text-transform: uppercase; color: var(--text-muted); display: block;">GATEWAY</span>
+            <span style="font-size: 1.25rem; font-weight: 900; color: #fff;">(406) 555-ROAD</span>
+          </div>
+        </div>
+
+        <table class="command-table" aria-label="Available SMS Commands">
+          <thead>
+            <tr><th scope="col">Command Format</th><th scope="col">Example</th><th scope="col">Automated Reply</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="code-badge">ROAD [Route#]</span></td><td><code>ROAD US-2</code></td><td>Latest 3 hazard alerts, closures, and ice reports.</td></tr>
+            <tr><td><span class="code-badge">CARE [Zip]</span></td><td><code>CARE 59522</code></td><td>Nearest 24/7 Emergency and Dialysis clinics with mileage.</td></tr>
+            <tr><td><span class="code-badge">HAZARD [Route] [Issue]</span></td><td><code>HAZARD CR14 WASHOUT</code></td><td>Submits a verified road hazard report to district board.</td></tr>
+            <tr><td><span class="code-badge">RIDE [Zip]</span></td><td><code>RIDE 59522</code></td><td>Upcoming empty seats traveling to regional hospitals.</td></tr>
+            <tr><td><span class="code-badge">HELP</span></td><td><code>HELP</code></td><td>Full command index and emergency numbers.</td></tr>
+          </tbody>
+        </table>
+
+        <h4 style="margin: 1.5rem 0 .75rem;">Emergency &amp; Dispatch Hotlines</h4>
+        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+          <div style="background: #090d14; border: 1px solid var(--border-subtle); padding: 1rem; border-radius: var(--radius-sm);">
+            <strong style="color: var(--accent-gold); display: block;">MT DOT Road Conditions</strong>
+            <span style="font-size: .85rem; color: var(--text-muted);">Recorded live travel advisories</span>
+            <a href="tel:511" class="btn-call" style="background: #1e293b; border-color: #475569;">Dial 511 (Toll Free)</a>
+          </div>
+          <div style="background: #090d14; border: 1px solid var(--border-subtle); padding: 1rem; border-radius: var(--radius-sm);">
+            <strong style="color: var(--accent-gold); display: block;">Poison &amp; Hazard Emergency</strong>
+            <span style="font-size: .85rem; color: var(--text-muted);">24/7 Medical Advice</span>
+            <a href="tel:18002221222" class="btn-call" style="background: #1e293b; border-color: #475569;">1-800-222-1222</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Quick Navigation Buttons -->
+  <aside class="floating-nav" aria-label="Quick page jump">
+    <button id="btn-quick-top" class="btn-float" type="button" title="Back to Top">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+      Top
+    </button>
+    <button id="btn-quick-bottom" class="btn-float" type="button" title="Scroll to Last Page">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      Last Page
+    </button>
+  </aside>
+
+  <!-- Site Footer -->
+  <footer id="site-footer">
+    <p><strong>Backroad Resilient Rural Hub</strong> &bull; Conforms to WCAG 2.1 AAA Accessibility Standards.</p>
+    <p style="margin-top: .4rem; font-size: .775rem;">Cached client-side in localStorage. Zero trackers, zero webfonts, zero external CDN dependencies.</p>
+  </footer>
+
+  <!-- Resident Profile & Location Modal -->
+  <div id="profile-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem;">
+        <div>
+          <h3 id="modal-title" style="color: var(--accent-gold);">Resident Login &amp; Location</h3>
+          <p style="font-size: .85rem; color: var(--text-muted);">Saves your phone and rural district locally so you can submit reports and find care effortlessly.</p>
+        </div>
+        <button id="btn-close-modal" type="button" style="background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; padding: .25rem .5rem;" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <form id="profile-form">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="prof-phone">Resident Phone Number *</label>
+          <input type="tel" id="prof-phone" class="form-control" placeholder="e.g. (406) 555-0142" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label for="prof-name">Full Name or CB Handle *</label>
+          <input type="text" id="prof-name" class="form-control" placeholder="e.g. Hank Miller or Unit 42" required>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <label for="prof-location">Primary Town / Community *</label>
+            <button id="btn-detect-gps" type="button" style="background: none; border: none; color: var(--focus-ring); font-size: .8rem; font-weight: 700; cursor: pointer; text-decoration: underline;">
+              ðŸ“ Detect My GPS Location
+            </button>
+          </div>
+          <select id="prof-location" class="form-control" required>
+            <option value="">-- Choose Town or Select GPS --</option>
+            <option value="Chester, MT (Liberty County)">Chester, MT (Liberty County)</option>
+            <option value="Joplin, MT (Liberty County)">Joplin, MT (Liberty County)</option>
+            <option value="Havre, MT (Hill County)">Havre, MT (Hill County)</option>
+            <option value="Shelby, MT (Toole County)">Shelby, MT (Toole County)</option>
+            <option value="Cut Bank, MT (Glacier County)">Cut Bank, MT (Glacier County)</option>
+            <option value="Conrad, MT (Pondera County)">Conrad, MT (Pondera County)</option>
+            <option value="Inverness, MT (Hill County)">Inverness, MT (Hill County)</option>
+            <option value="Hingham, MT (Hill County)">Hingham, MT (Hill County)</option>
+          </select>
+          <span id="gps-coords-display" style="display: none; font-size: .8rem; color: #4ade80; margin-top: .3rem;"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label for="prof-emergency">Emergency Contact (Name &amp; Phone)</label>
+          <input type="text" id="prof-emergency" class="form-control" placeholder="e.g. Martha Miller (406) 555-0199">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: .75rem;">
+          <button id="btn-logout" type="button" style="background: #450a0a; color: #fca5a5; border: 1px solid #991b1b; padding: .6rem 1rem; border-radius: var(--radius-sm); font-weight: 700; cursor: pointer; display: none;">
+            Log Out
+          </button>
+          <button type="submit" class="btn-submit" style="flex: 1;">Save Resident Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="assertive"></div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+
+</body>
+</html>
